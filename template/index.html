@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="generator" content="Astro v5.13.2" />
+    <title>AI Model</title>
+    <linkvrel="canonical" href="https://getbootstrap.com/docs/5.3/examples/blog/" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <meta name="theme-color" content="#712cf9" />
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:700,900&display=swap" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="nav-scroller py-1 mb-3 border-bottom">
+        <nav class="nav nav-underline left">
+          <a class="nav-item nav-link link-body-emphasis" href="#">Documentation</a>
+          <a class="nav-item nav-link link-body-emphasis" href="#">Showcase</a>
+          <a class="nav-item nav-link link-body-emphasis" href="#">Source Code</a>
+        </nav>
+      </div>
+    </div>
+    <main class="container">
+      <div class="p-4 p-md-5 mb-4 rounded text-body-emphasis bg-body-secondary hero-bg">
+        <div class="col-lg-6 px-0">
+          <h2 class="display-4 fst-italic">
+            AI System for Predicting Wind Turbine Energy Output and Maintenance Risk
+          </h2>
+          <p class="lead my-3">
+          </p>
+        </div>
+      </div>
+      <div class="row g-5">
+        <div class="col-md-8">
+          <article class="blog-post">
+            <h3>1. Business Problem</h3>
+            <p>
+              The U.S. wind energy sector continues to expand across land-based, offshore, and distributed systems. While wind energy is cost-competitive, operators still face challenges related to:
+                  <ul>
+                    <li>Variability in power generation due to weather and site conditions</li>
+                    <li>Suboptimal turbine utilization (low capacity factors)</li>
+                    <li>Unexpected maintenance events leading to downtime and revenue loss</li>
+                  </ul>
+                  The U.S. Department of Energy (DOE) and commercial wind operators require data-driven tools that can improve forecasting accuracy, optimize turbine performance, and reduce operational costs.
+              This project proposes an AI-driven system that predicts <b>short-term and medium-term energy output</b> of wind turbines and provides <b>early signals of maintenance risk</b>, using turbine specifications, geospatial data, and weather time-series.
+            </p>
+            <h3>2. Problem Statement</h3>
+            <p>
+              Current wind energy forecasting approaches rely on physics-based models or coarse heuristics that:
+              <ul>
+                <li>Do not generalize well across locations and turbine types</li>
+                <li>Fail to fully leverage historical and real-time data</li>
+                <li>Provide limited insights for proactive maintenance planning</li>
+              </ul>
+              As a result, operators face revenue uncertainty, inefficient grid planning, and increased maintenance costs.
+            </p>
+            <h3>3. Primary Goals and Success Criteria</h3>
+            <p>Goals:</p>
+            <ol>
+              <li><b>Predict Energy Output:</b> Estimate kWh power generation per turbine at hourly and daily granularity.</li>
+              <li><b>Forecast Future Output:</b> Predict expected power generation over the next 1–14 days.</li>
+              <li><b>Support Operational Decisions:</b> Enable operators to anticipate low-output periods and plan maintenance.</li>
+            </ol>
+            <p>Success criteria:</p>
+            <ul>
+              <li>≥15–20% improvement over baseline forecasting error (MAE/RMSE)</li>
+              <li>Stable performance across seasons and geographic regions</li>
+              <li>Model inference latency < 500 ms for batch scoring</li>
+            </ul>
+
+            <h3>4. Users and Stakeholders</h3>
+            <ul>
+              <li><b>Wind Farm Operators</b> – planning generation and maintenance</li>
+              <li><b>Energy Analysts</b> – forecasting supply and capacity utilization</li>
+              <li><b>Grid Planners</b> – anticipating regional power availability</li>
+              <li><b>Internal ML / Data Engineering Teams</b> – maintaining pipelines</li>
+            </ul>
+            <h3>5. ML Problem Formulation</h3>
+            <p>Use Cases and Models:</p>
+            <table class="table table-hover table-bordered">
+              <thead class="table-dark">
+                <tr>
+                  <th>Goal</th>
+                  <th>Type</th>
+                  <th>Example Models</th>
+                  <th>Desciptions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Predict Power Output</td>
+                  <td>Regression</td>
+                  <td>Random Forest, XGBoost, LightGBM</td>
+                  <td>Predicts kWh generated from turbine + weather features</td>
+                </tr>
+                <tr>
+                  <td>Forecast Future Output</td>
+                  <td>Time-Series Forecasting</td>
+                  <td>Prophet, LSTM, GRU</td>
+                  <td>Forecasts output over upcoming days/weeks</td>
+                </tr>
+                <tr>
+                  <td>Maintenance Risk (Stretch)</td>
+                  <td>Classification</td>
+                  <td>XGBoost, Logistic Regression</td>
+                  <td>Flags abnormal underperformance</td>
+                </tr>
+              </tbody>
+            </table>
+            <h3>6. Requirements and Constraints</h3>
+              <p>Functional Requirements:</p>
+              <ul>
+                <li>Batch predictions at hourly/daily resolution</li>
+                <li>Support thousands of turbines across multiple states</li>
+                <li>Retrain model monthly or quarterly</li>
+              </ul>
+              <p>Non-Functional Requirements:</p>
+              <ul>
+                <li>Latency: < 500 ms per turbine (batch inference)</li>
+                <li>Throughput: ≥ 100k predictions per run</li>
+                <li>Availability: 99.5% pipeline uptime</li>
+                <li>Cost: Cloud compute within student / research budget</li>
+              </ul>
+
+            <h3>7. Features and Data Sources</h3>
+            <p>Static Features (USWTDB):</p>
+            <table class="table table-hover table-bordered">
+              <thead class="table-dark">
+                <tr>
+                  <th>Key</th>
+                  <th>Value Type</th>
+                  <th>Key Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>case_id</td>
+                  <td>number (integer)</td>
+                  <td>Unique stable identification number.</td>
+                </tr>
+                <tr>
+                  <td>t_county</td>
+                  <td>string</td>
+                  <td>County where turbine is located.</td>
+                </tr>
+                <tr>
+                  <td>p_year</td>
+                  <td>number (integer)</td>
+                  <td>Year that the turbine became operational and began providing power.</td>
+                </tr>
+                <tr>
+                  <td>p_cap</td>
+                  <td>number (float)</td>
+                  <td>Cumulative capacity of all turbines in the wind power project in megawatts (MW).</td>
+                </tr>
+                <tr>
+                  <td>t_cap</td>
+                  <td>number (integer)</td>
+                  <td>Turbine rated capacity - stated output power at rated wind speed in kilowatts (kW).</td>
+                </tr>
+                <tr>
+                  <td>t_hh</td>
+                  <td>number (float)</td>
+                  <td>Turbine hub height in meters (m).</td>
+                </tr>
+                <tr>
+                  <td>t_rd</td>
+                  <td>number (float)</td>
+                  <td>Turbine rotor diameter in meters (m).</td>
+                </tr>
+                <tr>
+                  <td>xlong</td>
+                  <td>number (float)</td>
+                  <td>Longitude of the turbine point, in decimal degrees.</td>
+                </tr>
+                <tr>
+                  <td>ylat</td>
+                  <td>number (float)</td>
+                  <td>Latitude of the turbine point, in decimal degrees.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>Dynamic Features (Weather & Time):</p>
+            <ul>
+              <li>Wind speed (mean, max)</li>
+              <li>Air density</li>
+              <li>Temperature, pressure, humidity</li>
+              <li>Time of day, day of week, season</li>
+            </ul>
+            <p>Derived Features:</p>
+            <ul>
+              <li>Capacity factor</li>
+              <li>Wind power density (½ × ρ × v³)</li>
+              <li>Rolling wind speed averages</li>
+            </ul>
+            <p>Data sources:</p>
+            <ul>
+              <li><a href="https://energy.usgs.gov/uswtdb/api-doc/">USWTDB (USGS</a>) – turbine specifications and locations</li>
+              <li><a href="https://open-meteo.com/en/docs">Open-Meteo API</a> – historical and forecast weather data</li>
+            </ul>
+            <p>All data sources are publicly available and license-compliant.</p>
+
+            <h3>8. System Architecture</h3>
+            <br>
+            <img src="img/diagram.png" alt="ML Pipeline Diagram" width="auto" height="auto">
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer class="py-5 text-center text-body-secondary bg-body-tertiary">
+      <p>
+        Project template built by
+        <a href="https://getbootstrap.com/">Bootstrap</a>
+      </p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
